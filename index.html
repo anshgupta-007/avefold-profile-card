@@ -1,0 +1,1027 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Developer profile, technical skills and contact information.">
+  <title>Developer Profile</title>
+  <link rel="icon">
+  <script>
+    // Edit this object to personalize the card, contact links and downloaded vCard.
+    const profile = {
+      givenName: "Ansh",
+      familyName: "Gupta",
+      role: "Full Stack Developer",
+      location: "India",
+      availability: "Open to Work",
+      bio: "I enjoy turning complex problems into simple, scalable solutions and building web applications that make a difference.",
+      email: "your.email@example.com",           // Replace with your email address.
+      githubUrl: "YOUR_GITHUB_PROFILE_URL",      // Replace with your full GitHub profile URL.
+      linkedinUrl: "YOUR_LINKEDIN_PROFILE_URL",  // Replace with your full LinkedIn profile URL.
+      profileImage: "",                         // Optional: image path, HTTPS URL or embedded data URI.
+      skills: [
+        { name: "React.js", icon: "react" },
+        { name: "Node.js", icon: "node" },
+        { name: "MongoDB", icon: "mongo" }
+      ]
+    };
+
+    const themeKey = "avefold-profile-theme";
+    const systemTheme = matchMedia("(prefers-color-scheme: dark)");
+    let selectedTheme;
+
+    // Apply the stored or system theme before the first paint.
+    try {
+      const savedTheme = localStorage.getItem(themeKey);
+      if (savedTheme === "light" || savedTheme === "dark") selectedTheme = savedTheme;
+    } catch {
+      // Storage may be unavailable for local files or private sessions.
+    }
+
+    const getTheme = () => selectedTheme ?? (systemTheme.matches ? "dark" : "light");
+    document.documentElement.dataset.theme = getTheme();
+  </script>
+  <style>
+    @property --grid { syntax: "<color>"; inherits: true; initial-value: #48368b10; }
+    @property --ambient-violet { syntax: "<color>"; inherits: true; initial-value: #b6a2ff66; }
+    @property --ambient-blue { syntax: "<color>"; inherits: true; initial-value: #b7d8ff70; }
+
+    :root {
+      color-scheme: light;
+      font-family: Inter, "Aptos", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --bg: #f2f1f9;
+      --grid: #48368b10;
+      --ambient-violet: #b6a2ff66;
+      --ambient-blue: #b7d8ff70;
+      --surface: #fdfcffeb;
+      --solid: #fdfcff;
+      --edge: #ded9ec;
+      --control: #f6f4fb;
+      --control-hover: #ebe6f9;
+      --ink: #201b32;
+      --body: #484257;
+      --muted: #5d566f;
+      --accent: #563cab;
+      --focus: #6b4cd6;
+      --primary: #5036a8;
+      --primary-end: #673eb5;
+      --primary-ink: #fff;
+      --panel: #eae4fb;
+      --panel-light: #fbf8fe;
+      --panel-glow: #aa8ff359;
+      --orbit: #6f52b442;
+      --trace: #6c51a98c;
+      --avatar-ring: conic-gradient(from 35deg, #a28cf9, #6d4bc3, #b4a2fb, #fcf5ff, #a28cf9);
+      --avatar-fill: linear-gradient(145deg, #3c2871, #6040a9 56%, #7654c0);
+      --green: #12664b;
+      --green-dot: #15966b;
+      --green-bg: #f0fcf6;
+      --green-edge: #bbdfd1;
+      --react: #80dcf7;
+      --node: #a8e07d;
+      --mongo: #52e693;
+      --shadow: 0 28px 72px -30px #28175055, 0 2px 8px #2b20500a;
+      --backdrop: #20153778;
+    }
+
+    [data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #13111c;
+      --grid: #d3baff10;
+      --ambient-violet: #7147bd44;
+      --ambient-blue: #314e9655;
+      --surface: #201c2df0;
+      --solid: #231e33;
+      --edge: #3d3550;
+      --control: #2b243a;
+      --control-hover: #3a2e50;
+      --ink: #f7f3ff;
+      --body: #ded6ed;
+      --muted: #bdb2d0;
+      --accent: #c9b2ff;
+      --focus: #c8afff;
+      --primary: #c0a5ff;
+      --primary-end: #ddbdff;
+      --primary-ink: #261649;
+      --panel: #28203f;
+      --panel-light: #34274d;
+      --panel-glow: #9b65ee50;
+      --orbit: #c7a5ff40;
+      --trace: #c8a5ff80;
+      --avatar-ring: conic-gradient(from 35deg, #a58aff, #8251d2, #b191ff, #f1d8ff, #a58aff);
+      --avatar-fill: linear-gradient(145deg, #39256d, #5d3ca6 56%, #7654c0);
+      --green: #a1f1ca;
+      --green-dot: #57dda6;
+      --green-bg: #203a34;
+      --green-edge: #365d50;
+      --shadow: 0 30px 75px -25px #06040eb0, 0 2px 8px #09051244;
+      --backdrop: #0b0719b5;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body {
+      min-width: 0;
+      margin: 0;
+      color: var(--ink);
+      background-color: var(--bg);
+      background-image:
+        linear-gradient(var(--grid) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid) 1px, transparent 1px),
+        radial-gradient(ellipse at 20% 14%, var(--ambient-violet), transparent 49%),
+        radial-gradient(ellipse at 88% 90%, var(--ambient-blue), transparent 49%);
+      background-size: 40px 40px, 40px 40px, auto, auto;
+      background-position: center;
+      transition: background-color .3s, color .3s, --grid .3s, --ambient-violet .3s, --ambient-blue .3s;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+    a { color: inherit; text-decoration: none; }
+    :focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+    h1, h2, p, ul { margin: 0; }
+
+    .icon-library { position: absolute; width: 0; height: 0; overflow: hidden; }
+    .icon {
+      width: 1em;
+      height: 1em;
+      flex: none;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.7;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .stage {
+      display: grid;
+      min-height: 100vh;
+      min-height: 100svh;
+      place-items: center;
+      padding: clamp(18px, 4vw, 44px) clamp(12px, 4vw, 42px);
+    }
+
+    .profile-card {
+      position: relative;
+      isolation: isolate;
+      display: grid;
+      gap: 21px;
+      width: min(100%, 480px);
+      min-width: 0;
+      padding: 14px;
+      border: 1px solid var(--edge);
+      border-radius: 28px;
+      background: var(--surface);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(18px);
+      animation: rise-in .55s cubic-bezier(.2, .72, .3, 1) both;
+      transition: background-color .3s, border-color .3s, box-shadow .3s;
+    }
+
+    @keyframes rise-in {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .visual {
+      position: relative;
+      isolation: isolate;
+      display: grid;
+      justify-items: center;
+      align-content: center;
+      gap: 10px;
+      min-height: 188px;
+      overflow: hidden;
+      border: 1px solid var(--edge);
+      border-radius: 19px;
+      background:
+        radial-gradient(ellipse at 50% 50%, var(--panel-glow), transparent 71%),
+        linear-gradient(142deg, var(--panel-light), transparent 66%),
+        var(--panel);
+      transition: background-color .3s, border-color .3s;
+    }
+
+    .orbits {
+      position: absolute;
+      z-index: -1;
+      top: 43%;
+      left: 50%;
+      width: 276px;
+      height: 276px;
+      transform: translate(-50%, -50%);
+      color: var(--orbit);
+      pointer-events: none;
+    }
+
+    .engraving { color: var(--trace); }
+    .avatar {
+      display: grid;
+      width: clamp(99px, 17vw, 132px);
+      aspect-ratio: 1;
+      place-items: center;
+      padding: 3px;
+      border-radius: 50%;
+      background: var(--avatar-ring);
+      box-shadow: 0 10px 27px #29145155;
+      transition: transform .28s ease, box-shadow .28s ease;
+    }
+
+    .avatar-face {
+      display: grid;
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      place-items: center;
+      border: 2px solid #fff7ff42;
+      border-radius: inherit;
+      background: var(--avatar-fill);
+      color: #fff;
+      font-size: clamp(34px, 7vw, 46px);
+      font-weight: 700;
+      letter-spacing: -.08em;
+      line-height: 1;
+      text-indent: -.08em;
+    }
+
+    .avatar-face img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .availability {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 10px;
+      border: 1px solid var(--green-edge);
+      border-radius: 100px;
+      background: var(--green-bg);
+      color: var(--green);
+      font-size: .72rem;
+      font-weight: 700;
+      line-height: 1.15;
+      transition: background-color .3s, border-color .3s, color .3s;
+    }
+
+    .status-dot {
+      position: relative;
+      width: 7px;
+      height: 7px;
+      flex: none;
+      border-radius: 50%;
+      background-color: var(--green-dot);
+    }
+
+    .status-dot::after {
+      position: absolute;
+      inset: 0;
+      border: 1px solid var(--green-dot);
+      border-radius: inherit;
+      content: "";
+      animation: pulse 2.6s ease-out 3;
+    }
+
+    @keyframes pulse {
+      0%, 18% { opacity: .75; transform: scale(1); }
+      75%, 100% { opacity: 0; transform: scale(2.45); }
+    }
+
+    .theme-toggle {
+      position: absolute;
+      z-index: 1;
+      top: 22px;
+      right: 22px;
+      display: grid;
+      width: 77px;
+      min-height: 44px;
+      grid-template-columns: repeat(2, 1fr);
+      align-items: center;
+      justify-items: center;
+      padding: 4px;
+      border: 1px solid var(--edge);
+      border-radius: 50px;
+      background: var(--control);
+      color: var(--muted);
+      font-size: 1rem;
+      transition: background-color .3s, border-color .3s;
+    }
+
+    .theme-toggle::before {
+      position: absolute;
+      left: 5px;
+      width: calc((100% - 10px) / 2);
+      aspect-ratio: 1;
+      border: 1px solid var(--edge);
+      border-radius: 50%;
+      background: var(--solid);
+      box-shadow: 0 1px 3px #160b3620;
+      content: "";
+      transition: transform .3s, background-color .3s, border-color .3s;
+    }
+
+    [data-theme="dark"] .theme-toggle::before { transform: translateX(100%); }
+    .theme-toggle .icon { z-index: 1; }
+    [data-theme="light"] .theme-toggle .sun,
+    [data-theme="dark"] .theme-toggle .moon { color: var(--accent); }
+
+    .identity { min-width: 0; padding-inline: 4px; }
+    .location {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      color: var(--muted);
+      font-size: .79rem;
+      font-weight: 600;
+      line-height: 1.35;
+    }
+
+    .location .icon { font-size: 1rem; color: var(--accent); }
+    h1 {
+      margin-top: 7px;
+      font-size: clamp(2.3rem, 7.4vw, 4.25rem);
+      font-weight: 760;
+      letter-spacing: -.055em;
+      word-spacing: .045em;
+      line-height: 1.03;
+      overflow-wrap: anywhere;
+    }
+
+    .role {
+      margin-top: 6px;
+      color: var(--accent);
+      font-size: clamp(1.01rem, 2.6vw, 1.23rem);
+      font-weight: 650;
+      letter-spacing: -.025em;
+      line-height: 1.4;
+    }
+
+    .bio {
+      max-width: 38ch;
+      margin-top: 15px;
+      color: var(--body);
+      font-size: clamp(.92rem, 2vw, 1rem);
+      line-height: 1.62;
+    }
+
+    .skill-section { margin-top: 23px; }
+    .skill-section h2 {
+      margin-bottom: 9px;
+      color: var(--muted);
+      font-size: .69rem;
+      font-weight: 730;
+      letter-spacing: .12em;
+      line-height: 1.3;
+      text-transform: uppercase;
+    }
+
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 0;
+      list-style: none;
+    }
+
+    .skill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 7px;
+      border: 1px solid var(--edge);
+      border-radius: 9px;
+      background: var(--control);
+      color: var(--ink);
+      font-size: clamp(.71rem, 1.6vw, .82rem);
+      font-weight: 640;
+      line-height: 1.2;
+      white-space: nowrap;
+      transition: transform .2s, background-color .3s, border-color .3s;
+    }
+
+    .skill-icon {
+      display: grid;
+      width: 21px;
+      height: 21px;
+      flex: none;
+      place-items: center;
+      border-radius: 5px;
+      background: #252137;
+      font-size: 15px;
+    }
+
+    .skill-react { color: var(--react); }
+    .skill-node { color: var(--node); }
+    .skill-mongo { color: var(--mongo); }
+
+    .card-footer {
+      display: grid;
+      gap: 10px;
+      align-items: center;
+      padding-top: 13px;
+      border-top: 1px solid var(--edge);
+    }
+
+    .actions {
+      display: grid;
+      grid-template-columns: 1.12fr 1fr;
+      gap: 8px;
+    }
+
+    .button, .icon-button {
+      display: inline-flex;
+      min-height: 44px;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 0 10px;
+      border: 1px solid var(--edge);
+      border-radius: 11px;
+      background: var(--control);
+      color: var(--ink);
+      font-size: .81rem;
+      font-weight: 670;
+      line-height: 1.2;
+      text-align: center;
+      transition: transform .18s, box-shadow .2s, background-color .3s, color .3s, border-color .3s;
+    }
+
+    .button .icon, .icon-button .icon { font-size: 1rem; }
+    .button { white-space: nowrap; }
+
+    .button.primary {
+      border-color: transparent;
+      background: linear-gradient(110deg, var(--primary), var(--primary-end));
+      color: var(--primary-ink);
+      box-shadow: 0 4px 12px #5a30b029;
+    }
+
+    .social-links {
+      display: flex;
+      justify-content: center;
+      gap: 7px;
+    }
+
+    .icon-button {
+      width: 44px;
+      padding: 0;
+      color: var(--body);
+    }
+
+    .icon-button .icon { font-size: 1.07rem; }
+    [aria-disabled="true"] { border-style: dashed; color: var(--muted); cursor: default; }
+
+    @media (max-width: 365px) {
+      .theme-toggle { right: 20px; width: 71px; }
+      .skills { gap: 5px; }
+      .skill { gap: 4px; padding: 6px 5px; }
+      .skill-icon { width: 18px; height: 18px; font-size: 13px; }
+    }
+
+    @media (hover: hover) {
+      .avatar:hover { transform: scale(1.045) rotate(-3deg); box-shadow: 0 14px 28px #29145165; }
+      .skill:hover { transform: translateY(-2px); border-color: var(--trace); }
+      .theme-toggle:hover, .skill:hover,
+      .button:not(.primary):not([aria-disabled]):hover, .icon-button:not([aria-disabled]):hover {
+        background-color: var(--control-hover);
+      }
+      .button:not([aria-disabled]):hover, .icon-button:not([aria-disabled]):hover { transform: translateY(-2px); }
+      .button.primary:hover { box-shadow: 0 6px 16px #7545c65c; }
+    }
+
+    button:not([aria-disabled]):active, a.button:not([aria-disabled]):active,
+    .icon-button:not([aria-disabled]):active { transform: translateY(1px); }
+
+    @media (min-width: 640px) {
+      .profile-card {
+        grid-template-columns: minmax(185px, .85fr) minmax(0, 1.6fr);
+        gap: 24px;
+        width: min(100%, 780px);
+        padding: 22px;
+        border-radius: 31px;
+      }
+      .visual { min-height: 282px; gap: 15px; }
+      .orbits { top: 45%; }
+      .identity { padding: 0 0 9px; }
+      .identity-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+      .theme-toggle { position: relative; inset: auto; flex: none; }
+      .skill { padding: 7px 9px; }
+      .card-footer { grid-column: 1 / -1; grid-template-columns: 1fr auto; padding-top: 16px; }
+      .actions { display: flex; }
+      .button { padding-inline: 13px; }
+    }
+
+    @media (min-width: 720px) {
+      .profile-card { gap: 30px; padding: 26px; }
+      .visual { min-height: 315px; }
+      .identity { align-self: center; }
+      .skills { gap: 8px; }
+      .skill { gap: 7px; padding: 7px 10px; }
+      .button { padding-inline: 16px; }
+    }
+
+    .contact-dialog {
+      position: fixed;
+      width: min(calc(100% - 24px), 460px);
+      max-width: none;
+      max-height: none;
+      margin: auto;
+      padding: 0;
+      overflow: visible;
+      border: 0;
+      background: transparent;
+      color: var(--ink);
+    }
+
+    .contact-dialog::backdrop {
+      background-color: var(--backdrop);
+      backdrop-filter: blur(5px);
+      animation: fade-in .23s ease both;
+    }
+
+    .contact-panel {
+      position: relative;
+      max-height: calc(100dvh - 24px);
+      overflow: auto;
+      overscroll-behavior: contain;
+      padding: clamp(17px, 5vw, 29px);
+      border: 1px solid var(--edge);
+      border-radius: 23px;
+      background: var(--solid);
+      box-shadow: var(--shadow);
+      animation: rise-in .23s ease-out both;
+    }
+
+    .contact-dialog.is-closing .contact-panel { animation: dialog-out .19s ease-in both; }
+    .contact-dialog.is-closing::backdrop { animation: fade-in .19s ease reverse both; }
+    :root:has(.contact-dialog[open]) { overflow: hidden; }
+
+    @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes dialog-out { to { opacity: 0; transform: translateY(9px) scale(.985); } }
+
+    .close-button { position: absolute; top: 12px; right: 12px; }
+    .contact-panel h2 {
+      margin-bottom: 6px;
+      padding-right: 43px;
+      font-size: clamp(1.5rem, 5vw, 1.9rem);
+      font-weight: 740;
+      letter-spacing: -.055em;
+    }
+
+    .contact-panel > p { color: var(--muted); font-size: .88rem; line-height: 1.45; }
+
+    .email-field {
+      margin: 21px 0 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--edge);
+      border-radius: 11px;
+      background: var(--control);
+    }
+
+    .email-field label { display: block; margin-bottom: 2px; color: var(--muted); font-size: .72rem; font-weight: 650; }
+    .email-field input {
+      width: 100%;
+      min-width: 0;
+      min-height: 27px;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: var(--ink);
+      font-size: 1rem;
+      font-weight: 640;
+      text-overflow: ellipsis;
+    }
+
+    .contact-actions, .profile-links {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .profile-links {
+      margin-top: 17px;
+      padding-top: 15px;
+      border-top: 1px solid var(--edge);
+    }
+    .profile-links .external-arrow { width: .8rem; margin-left: auto; }
+    .profile-links .button { justify-content: flex-start; }
+    .profile-links [aria-disabled="true"] .external-arrow { display: none; }
+
+    .toast {
+      position: fixed;
+      z-index: 2;
+      bottom: max(18px, env(safe-area-inset-bottom));
+      left: 50%;
+      display: flex;
+      width: max-content;
+      max-width: calc(100% - 32px);
+      align-items: center;
+      gap: 8px;
+      padding: 10px 14px;
+      border: 1px solid var(--green-edge);
+      border-radius: 12px;
+      background: var(--green-bg);
+      color: var(--green);
+      box-shadow: var(--shadow);
+      font-size: .82rem;
+      font-weight: 670;
+      line-height: 1.4;
+      opacity: 0;
+      pointer-events: none;
+      transform: translate(-50%, 8px);
+      transition: opacity .2s, transform .2s;
+    }
+
+    .toast[data-visible] { opacity: 1; transform: translate(-50%, 0); }
+    .toast[data-kind="error"] {
+      border-color: var(--edge);
+      background: var(--solid);
+      color: var(--ink);
+    }
+
+    .toast[data-kind="error"] .icon { display: none; }
+
+    @media (max-height: 430px) {
+      .toast { bottom: 9px; }
+      .contact-panel { padding-bottom: 53px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" class="icon-library" aria-hidden="true" focusable="false">
+    <symbol id="icon-sun" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>
+    </symbol>
+    <symbol id="icon-moon" viewBox="0 0 24 24">
+      <path d="M21 13.2A9.15 9.15 0 0 1 10.8 3a9.16 9.16 0 1 0 10.2 10.2Z"/>
+    </symbol>
+    <symbol id="icon-pin" viewBox="0 0 24 24">
+      <path d="M19 10c0 5-7 10.5-7 10.5S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.5"/>
+    </symbol>
+    <symbol id="icon-react" viewBox="0 0 24 24">
+      <ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/><circle cx="12" cy="12" r="1.65" fill="currentColor" stroke="none"/>
+    </symbol>
+    <symbol id="icon-node" viewBox="0 0 24 24">
+      <path fill="currentColor" stroke="none" d="M12 1.1c.35 0 .7.09 1.01.27l8.7 5.02c.63.36 1.01 1.03 1.01 1.75v7.72c0 .72-.38 1.39-1.01 1.75l-8.7 5.02a2.02 2.02 0 0 1-2.02 0l-8.7-5.02a2.02 2.02 0 0 1-1.01-1.75V8.14c0-.72.38-1.39 1.01-1.75l8.7-5.02c.31-.18.66-.27 1.01-.27Zm0 2.01L3.3 8.14v7.72l8.7 5.03 8.7-5.03V8.14l-8.7-5.03Z"/>
+      <path stroke-width="1.5" d="M10.5 8.6v5.1a1.7 1.7 0 0 1-3.4 0m6.1.45c.2 1.15 4.1 1.3 4.1-.3 0-1.7-4-.85-4-2.8 0-1.6 3.25-1.8 3.75-.48"/>
+    </symbol>
+    <symbol id="icon-mongo" viewBox="0 0 24 24">
+      <path fill="currentColor" stroke="none" d="M12 1.1c1.1 3.5 5.7 6.65 5.7 12.1 0 3.4-2.15 6-5.15 7.9L12.3 23h-.9l-.24-1.96C8.2 19 6.3 16.49 6.3 13.2 6.3 7.72 10.9 4.57 12 1.1Z"/>
+      <path stroke="#252137" stroke-width=".9" d="M12 17v3.2"/>
+    </symbol>
+    <symbol id="icon-copy" viewBox="0 0 24 24">
+      <rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>
+    </symbol>
+    <symbol id="icon-mail" viewBox="0 0 24 24">
+      <rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>
+    </symbol>
+    <symbol id="icon-arrow" viewBox="0 0 24 24"><path d="M6 18 18 6M8 6h10v10"/></symbol>
+    <symbol id="icon-download" viewBox="0 0 24 24">
+      <path d="M12 3v12m-4-4 4 4 4-4M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/>
+    </symbol>
+    <symbol id="icon-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="icon-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="icon-github" viewBox="0 0 24 24">
+      <path fill="currentColor" stroke="none" d="M12 .75a11.25 11.25 0 0 0-3.56 21.92c.56.1.77-.24.77-.54v-2.1c-3.13.68-3.79-1.33-3.79-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.68.08-.68 1.13.08 1.73 1.16 1.73 1.16 1 .73 2.63.52 3.27.4.1-.73.39-1.23.72-1.51-2.5-.28-5.13-1.25-5.13-5.56 0-1.23.44-2.23 1.16-3.02-.12-.28-.5-1.43.11-2.98 0 0 .95-.3 3.09 1.15a10.65 10.65 0 0 1 5.63 0c2.14-1.45 3.08-1.15 3.08-1.15.61 1.55.23 2.7.11 2.98.72.79 1.16 1.79 1.16 3.02 0 4.32-2.63 5.27-5.14 5.56.4.35.76 1.04.76 2.1v3.39c0 .3.2.65.77.54A11.25 11.25 0 0 0 12 .75Z"/>
+    </symbol>
+    <symbol id="icon-linkedin" viewBox="0 0 24 24">
+      <path fill="currentColor" stroke="none" d="M20.45 2H3.55C2.69 2 2 2.68 2 3.52v16.96c0 .84.69 1.52 1.55 1.52h16.9c.86 0 1.55-.68 1.55-1.52V3.52c0-.84-.69-1.52-1.55-1.52ZM8 19H5V9.5h3V19ZM6.5 8.2A1.74 1.74 0 1 1 6.5 4.72a1.74 1.74 0 0 1 0 3.48ZM19 19h-3v-4.63c0-1.11-.02-2.54-1.55-2.54-1.55 0-1.79 1.21-1.79 2.46V19h-3V9.5h2.88v1.3h.04a3.15 3.15 0 0 1 2.83-1.55c3.03 0 3.59 1.99 3.59 4.57V19Z"/>
+    </symbol>
+  </svg>
+
+  <main class="stage">
+    <article class="profile-card" aria-labelledby="profile-name">
+      <div class="visual">
+        <svg class="orbits" viewBox="0 0 276 276" fill="none" aria-hidden="true">
+          <circle cx="138" cy="138" r="80" stroke="currentColor"/>
+          <circle cx="138" cy="138" r="103" stroke="currentColor" stroke-dasharray="2 5"/>
+          <circle cx="138" cy="138" r="125" stroke="currentColor"/>
+          <path d="M16 138h244M138 16v244" stroke="currentColor" stroke-dasharray="2 7"/>
+          <g class="engraving" fill="currentColor">
+            <circle cx="218" cy="138" r="3"/><circle cx="65" cy="211" r="2.5"/>
+            <circle cx="138" cy="35" r="2.5"/><circle cx="138" cy="263" r="2"/>
+            <path d="M79 67c0 5 2 7 7 7-5 0-7 2-7 7 0-5-2-7-7-7 5 0 7-2 7-7Zm124 117c0 3.5 1.5 5 5 5-3.5 0-5 1.5-5 5 0-3.5-1.5-5-5-5 3.5 0 5-1.5 5-5Z"/>
+          </g>
+        </svg>
+        <div class="avatar" aria-hidden="true">
+          <div class="avatar-face">
+            <span id="initials"></span>
+            <img id="profile-image" alt="" hidden>
+          </div>
+        </div>
+        <p class="availability"><span class="status-dot" aria-hidden="true"></span><span id="availability"></span></p>
+      </div>
+
+      <div class="identity">
+        <header>
+          <div class="identity-top">
+            <p class="location"><svg class="icon" aria-hidden="true"><use href="#icon-pin"/></svg><span id="location"></span></p>
+            <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false">
+              <svg class="icon sun" aria-hidden="true"><use href="#icon-sun"/></svg>
+              <svg class="icon moon" aria-hidden="true"><use href="#icon-moon"/></svg>
+            </button>
+          </div>
+          <h1 id="profile-name"></h1>
+          <p class="role" id="role"></p>
+          <p class="bio" id="bio"></p>
+        </header>
+
+        <section class="skill-section" aria-labelledby="skills-title">
+          <h2 id="skills-title">Technical skills</h2>
+          <ul class="skills" id="skills" role="list"></ul>
+        </section>
+      </div>
+
+      <footer class="card-footer">
+        <div class="actions">
+          <button class="button primary" type="button" id="connect" aria-haspopup="dialog">
+            Let's Connect <svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg>
+          </button>
+          <button class="button" type="button" id="save-contact">
+            <svg class="icon" aria-hidden="true"><use href="#icon-download"/></svg> Save Contact
+          </button>
+        </div>
+        <nav class="social-links" aria-label="Social and email links">
+          <a class="icon-button" data-profile="githubUrl" data-label="GitHub" aria-label="GitHub" target="_blank" rel="noopener noreferrer">
+            <svg class="icon" aria-hidden="true"><use href="#icon-github"/></svg>
+          </a>
+          <a class="icon-button" data-profile="linkedinUrl" data-label="LinkedIn" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer">
+            <svg class="icon" aria-hidden="true"><use href="#icon-linkedin"/></svg>
+          </a>
+          <a class="icon-button" data-email-link aria-label="Send email" title="Send email">
+            <svg class="icon" aria-hidden="true"><use href="#icon-mail"/></svg>
+          </a>
+        </nav>
+      </footer>
+    </article>
+  </main>
+
+  <dialog class="contact-dialog" id="contact-dialog" aria-labelledby="contact-title">
+    <div class="contact-panel">
+      <button class="icon-button close-button" id="close-contact" type="button" aria-label="Close contact dialog" autofocus>
+        <svg class="icon" aria-hidden="true"><use href="#icon-close"/></svg>
+      </button>
+      <h2 id="contact-title">Let’s connect</h2>
+      <p>Send me an email or find me online.</p>
+      <div class="email-field">
+        <label for="email-address">Email address</label>
+        <input id="email-address" type="text" readonly>
+      </div>
+      <div class="contact-actions">
+        <button class="button primary" type="button" id="copy-email">
+          <svg class="icon" aria-hidden="true"><use href="#icon-copy"/></svg> Copy Email
+        </button>
+        <a class="button" data-email-link>
+          <svg class="icon" aria-hidden="true"><use href="#icon-mail"/></svg> Send Email
+        </a>
+      </div>
+      <nav class="profile-links" aria-label="Professional profiles">
+        <a class="button" data-profile="githubUrl" data-label="GitHub" target="_blank" rel="noopener noreferrer">
+          <svg class="icon" aria-hidden="true"><use href="#icon-github"/></svg> GitHub
+          <svg class="icon external-arrow" aria-hidden="true"><use href="#icon-arrow"/></svg>
+        </a>
+        <a class="button" data-profile="linkedinUrl" data-label="LinkedIn" target="_blank" rel="noopener noreferrer">
+          <svg class="icon" aria-hidden="true"><use href="#icon-linkedin"/></svg> LinkedIn
+          <svg class="icon external-arrow" aria-hidden="true"><use href="#icon-arrow"/></svg>
+        </a>
+      </nav>
+    </div>
+    <div class="toast" id="toast" role="status" aria-atomic="true">
+      <svg class="icon" aria-hidden="true"><use href="#icon-check"/></svg><span id="toast-message"></span>
+    </div>
+  </dialog>
+
+  <script>
+    const fullName = [profile.givenName, profile.familyName].filter(Boolean).join(" ");
+    const initials = [profile.givenName, profile.familyName]
+      .map((name) => Array.from(name.trim())[0] ?? "")
+      .join("")
+      .toUpperCase();
+    const byId = (id) => document.getElementById(id);
+
+    document.title = `${fullName} · ${profile.role}`;
+    const favicon = document.createElement("span");
+    favicon.textContent = initials;
+    document.querySelector('link[rel="icon"]').href = "data:image/svg+xml," + encodeURIComponent(
+      `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+        <rect width="64" height="64" rx="18" fill="#533db7"/>
+        <text x="32" y="41" text-anchor="middle" fill="white" font-family="system-ui"
+          font-size="26" font-weight="700">${favicon.innerHTML}</text>
+      </svg>`
+    );
+    byId("profile-name").textContent = fullName;
+    byId("initials").textContent = initials;
+    byId("role").textContent = profile.role;
+    byId("location").textContent = profile.location;
+    byId("availability").textContent = profile.availability;
+    byId("bio").textContent = profile.bio;
+
+    if (profile.profileImage) {
+      const image = byId("profile-image");
+      image.addEventListener("load", () => { image.hidden = false; }, { once: true });
+      image.addEventListener("error", () => { image.hidden = true; }, { once: true });
+      image.src = profile.profileImage;
+    }
+
+    const iconNamespace = "http://www.w3.org/2000/svg";
+    for (const skill of profile.skills) {
+      const item = document.createElement("li");
+      const mark = document.createElement("span");
+      const icon = document.createElementNS(iconNamespace, "svg");
+      const symbol = document.createElementNS(iconNamespace, "use");
+      item.className = "skill";
+      mark.className = `skill-icon skill-${skill.icon}`;
+      icon.classList.add("icon");
+      icon.setAttribute("aria-hidden", "true");
+      symbol.setAttribute("href", `#icon-${skill.icon}`);
+      icon.append(symbol);
+      mark.append(icon);
+      item.append(mark, skill.name);
+      byId("skills").append(item);
+    }
+
+    const emailField = byId("email-address");
+    const email = profile.email.trim();
+    emailField.value = email;
+    const mailto = `mailto:${encodeURIComponent(email).replace(/%40/g, "@")}`;
+    document.querySelectorAll("[data-email-link]").forEach((link) => {
+      link.href = mailto;
+    });
+
+    // Pending social URLs render as unavailable links until HTTPS URLs are configured.
+    document.querySelectorAll("[data-profile]").forEach((link) => {
+      const url = profile[link.dataset.profile];
+      try {
+        if (new URL(url).protocol === "https:") {
+          link.href = url;
+          link.title = `${link.dataset.label} (opens in a new tab)`;
+          link.setAttribute("aria-label", link.title);
+          return;
+        }
+      } catch {
+        // Placeholders are intentionally invalid URLs.
+      }
+      link.setAttribute("role", "link");
+      link.setAttribute("aria-disabled", "true");
+      link.title = `${link.dataset.label} profile URL pending`;
+      link.setAttribute("aria-label", link.title);
+    });
+
+    const toggle = byId("theme-toggle");
+    function applyTheme() {
+      const theme = getTheme();
+      document.documentElement.dataset.theme = theme;
+      toggle.setAttribute("aria-pressed", String(theme === "dark"));
+    }
+
+    applyTheme();
+    systemTheme.addEventListener("change", applyTheme);
+    toggle.addEventListener("click", () => {
+      selectedTheme = getTheme() === "dark" ? "light" : "dark";
+      applyTheme();
+      try {
+        localStorage.setItem(themeKey, selectedTheme);
+      } catch {
+        // Keep the active theme for the current page even when it can't be saved.
+      }
+    });
+
+    const connect = byId("connect");
+    const dialog = byId("contact-dialog");
+    const contactPanel = dialog.querySelector(".contact-panel");
+    const closeButton = byId("close-contact");
+    let pressedOutside = false;
+
+    connect.addEventListener("click", () => {
+      dialog.showModal();
+      closeButton.focus();
+    });
+
+    async function closeContact() {
+      if (!dialog.open || dialog.classList.contains("is-closing")) return;
+      dialog.classList.add("is-closing");
+      // Keep the native dialog modal until its exit animation completes.
+      await Promise.allSettled(contactPanel.getAnimations().map((animation) => animation.finished));
+      dialog.close();
+      dialog.classList.remove("is-closing");
+      hideToast();
+      connect.focus({ preventScroll: true });
+    }
+
+    closeButton.addEventListener("click", closeContact);
+    dialog.addEventListener("cancel", (event) => {
+      event.preventDefault();
+      void closeContact();
+    });
+    dialog.addEventListener("keydown", (event) => {
+      if (event.key !== "Tab") return;
+      // Native modal focus blocks the page. Wrap at the edges to keep focus in the dialog.
+      const controls = dialog.querySelectorAll("button:not(:disabled), input:not(:disabled), a[href]");
+      const first = controls[0];
+      const last = controls[controls.length - 1];
+      const edge = event.shiftKey ? first : last;
+      if (document.activeElement === edge) {
+        event.preventDefault();
+        (event.shiftKey ? last : first).focus();
+      }
+    });
+    dialog.addEventListener("pointerdown", (event) => {
+      pressedOutside = event.target === dialog;
+    });
+    dialog.addEventListener("click", (event) => {
+      if (pressedOutside && event.target === dialog) void closeContact();
+      pressedOutside = false;
+    });
+
+    const toast = byId("toast");
+    const toastMessage = byId("toast-message");
+    let toastTimer;
+
+    function hideToast() {
+      clearTimeout(toastTimer);
+      toast.removeAttribute("data-visible");
+      toastMessage.textContent = "";
+    }
+
+    function showToast(message, kind) {
+      clearTimeout(toastTimer);
+      toast.dataset.kind = kind;
+      toastMessage.textContent = message;
+      toast.setAttribute("data-visible", "");
+      toastTimer = setTimeout(hideToast, 3000);
+    }
+
+    async function copyEmail() {
+      try {
+        await navigator.clipboard.writeText(email);
+        return true;
+      } catch {
+        // Select the real email field so manual copy is available if the fallback fails.
+        const previousFocus = document.activeElement;
+        emailField.focus({ preventScroll: true });
+        emailField.select();
+        try {
+          if (!document.execCommand("copy")) return false;
+          emailField.setSelectionRange(0, 0);
+          previousFocus?.focus({ preventScroll: true });
+          return true;
+        } catch {
+          return false;
+        }
+      }
+    }
+
+    byId("copy-email").addEventListener("click", async () => {
+      const copied = await copyEmail();
+      if (!dialog.open || dialog.classList.contains("is-closing")) return;
+      if (copied) {
+        showToast("Email copied successfully!", "success");
+      } else {
+        showToast("Copy blocked. Copy the selected address manually.", "error");
+      }
+    });
+
+    function escapeVCard(value) {
+      return value.replaceAll("\\", "\\\\").replace(/\r\n|[\r\n]/g, "\\n")
+        .replace(/[;,]/g, "\\$&");
+    }
+
+    byId("save-contact").addEventListener("click", () => {
+      const card = [
+        "BEGIN:VCARD",
+        "VERSION:3.0",
+        `N:${escapeVCard(profile.familyName)};${escapeVCard(profile.givenName)};;;`,
+        `FN:${escapeVCard(fullName)}`,
+        `TITLE:${escapeVCard(profile.role)}`,
+        `EMAIL;TYPE=INTERNET:${escapeVCard(email)}`,
+        "END:VCARD",
+        ""
+      ].join("\r\n");
+      const file = new Blob([card], { type: "text/vcard;charset=utf-8" });
+      const url = URL.createObjectURL(file);
+      const download = document.createElement("a");
+      const filename = fullName.trim().toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "-");
+      download.href = url;
+      download.download = `${filename || "contact"}.vcf`;
+      document.body.append(download);
+      download.click();
+      download.remove();
+      // Leave the object URL available while the browser starts the download.
+      setTimeout(() => URL.revokeObjectURL(url), 30000);
+    });
+  </script>
+</body>
+</html>
